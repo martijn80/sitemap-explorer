@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitemap Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Sitemap Explorer</h1>
+        <p>Analyseer robots.txt en sitemap.xml volledig clientside.</p>
+      </header>
+
+      <section class="input-card">
+        <label for="siteUrl">URL van website</label>
+        <div class="input-row">
+          <input id="siteUrl" type="text" placeholder="bijv. https://example.com" />
+          <button id="analyzeBtn">Analyseer</button>
+        </div>
+        <div class="toggles">
+          <label class="switch-row"><input id="useProxy" type="checkbox" /> Gebruik proxy URL</label>
+          <input id="proxyUrl" type="text" placeholder="https://jouw-proxy.example/?url=" disabled />
+        </div>
+        <p id="statusLine" class="status">Klaar om te starten.</p>
+      </section>
+
+      <section class="kpis" id="kpis">
+        <article><h3>Sitemaps</h3><p id="kpiSitemaps">0</p></article>
+        <article><h3>Entries</h3><p id="kpiEntries">0</p></article>
+        <article><h3>Errors</h3><p id="kpiErrors">0</p></article>
+        <article><h3>Laatste lastmod</h3><p id="kpiLastmod">-</p></article>
+      </section>
+
+      <section class="tabs">
+        <button class="tab active" data-tab="overview">Overzicht</button>
+        <button class="tab" data-tab="sitemaps">Sitemaps</button>
+        <button class="tab" data-tab="urls">URLs</button>
+        <button class="tab" data-tab="errors">Fouten/Warnings</button>
+        <button class="tab" data-tab="raw">Raw data</button>
+      </section>
+
+      <section id="tab-overview" class="panel active">
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <section id="tab-sitemaps" class="panel">
+        <ul id="sitemapsList"></ul>
+      </section>
+
+      <section id="tab-urls" class="panel">
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Zoek URL" />
+          <input id="hostFilter" type="text" placeholder="Host filter" />
+          <select id="sortSelect">
+            <option value="loc-asc">URL A-Z</option>
+            <option value="loc-desc">URL Z-A</option>
+            <option value="lastmod-desc">Lastmod nieuw-oud</option>
+            <option value="lastmod-asc">Lastmod oud-nieuw</option>
+          </select>
+          <button id="exportCsv">Export CSV</button>
+          <button id="exportJson">Export JSON</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>URL</th><th>Lastmod</th><th>Changefreq</th><th>Priority</th><th>Bron</th></tr>
+          </thead>
+          <tbody id="urlsBody"></tbody>
+        </table>
+        <div class="pager">
+          <button id="prevPage">Vorige</button>
+          <span id="pageInfo">Pagina 1</span>
+          <button id="nextPage">Volgende</button>
+        </div>
+      </section>
+
+      <section id="tab-errors" class="panel">
+        <ul id="errorsList"></ul>
+      </section>
+
+      <section id="tab-raw" class="panel">
+        <pre id="rawOutput"></pre>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
